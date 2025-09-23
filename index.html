@@ -135,7 +135,9 @@ ICASSP 2026</span>
         <h2 class="title is-3">Abstract</h2>
         <div class="content has-text-justified">
           <p>
-            This webpage demonstrates the separation outcomes obtained using the music source separation methods proposed and evaluated in our paper.
+            Stereophonic music source separation (MSS) aims to isolate individual vocal and instrument tracks from a stereo mixture, where panning angles provide essential spatial cues for distinguishing sources. Although spatial cues have been explored to improve MSS, most existing methods rely on ground-truth panning angles as prior information, that is unavailable in real-world scenarios where only stereo mixtures are accessible. We propose PanNet, a multi-task framework that simultaneously performs MSS and panning angle estimation (PAE) from stereo mixtures alone. Our PAE module performs blind panning angle regression using only inter-channel energy differences, even when multiple sources occupy overlapping spatial regions and create ambiguous cues. We introduce a lightweight yet effective PAE module and integrate its outputs into MSS via a shared spatial embedding mechanism, enabling the model to learn representations that are both source-discriminative and spatially coherent. Experiment results on a spatialized MUSDB18 dataset show that PanNet improves panning estimation accuracy, while achieving competitive separation quality compared to systems with oracle angle priors, validating that joint optimization benefits both tasks.
+
+This webpage demonstrates the separation outcomes obtained using the music source separation methods proposed and evaluated in our paper.
           </p>
         </div>
       </div>
@@ -150,241 +152,401 @@ ICASSP 2026</span>
 
     <!-- Sample 1 -->
     <div class="content">
-      <h3 class="title is-4 has-text-centered">Sample 1:Juliet's Rescue - Heartbeats</h3>
+      <h3 class="title is-4 has-text-centered">Sample 1:Motor Tapes - Shore</h3>
         <!-- Mixture -->
         <div class="mb-4">
           <p><strong>Mixture</strong></p>
-          <p><strong>uSDR:</strong> 12.41, <strong>cSDR:</strong> 12.05</p>
-          <audio controls style="width: 100%;" src="static/audio/sample1/xmbsrnn/mix_25.wav"></audio>
+          <p><strong>uSDR:</strong> -5.72, <strong>cSDR:</strong> -5.90</p>
+          <audio controls style="width: 100%;" src="static/audio/sample1/mix_25.wav"></audio>
         </div>
-      <!-- Model: X-MBSRNN -->
+      <!-- Vocal -->
       <div class="box">
-        <h4 class="title is-5">X-MBSRNN</h4>
-
-        <!-- Vocal -->
+        <h4 class="title is-5">Vocal</h4>
+        <!-- Model: Label -->
         <div class="mb-4">
-          <p><strong>Vocal</strong></p>
-          <p><strong>uSDR:</strong> 18.96, <strong>cSDR:</strong> 16.09</p>
+          <p><strong>Label</strong></p>
+    
+          <audio controls style="width: 100%;" src="static/audio/sample1/label/label_25_vocal.wav"></audio>
+        </div>
+        <!-- Model: X-MBSRNN -->
+        <div class="mb-4">
+          <p><strong>X-MBSRNN</strong></p>
+          <p><strong>uSDR:</strong> 18.95, <strong>cSDR:</strong> 16.09</p>
           <audio controls style="width: 100%;" src="static/audio/sample1/xmbsrnn/output_25_vocal.wav"></audio>
         </div>
 
-        <!-- Bass -->
+        <!-- Model:SapIn-X-MBSRNN -->
         <div class="mb-4">
-          <p><strong>Bass</strong></p>
+          <p><strong>SapIn-X-MBSRNN</strong></p>
+          <p><strong>uSDR:</strong> 22.05, <strong>cSDR:</strong> 19.39</p>
+          <audio controls style="width: 100%;" src="static/audio/sample1/spain_xmbsrnn/output_25_vocal.wav"></audio>
+        </div>
+
+        <!-- Model: PanNet -->
+        <div class="mb-4">
+          <p><strong>PanNet</strong></p>
+          <p><strong>uSDR:</strong> 20.84, <strong>cSDR:</strong>17.99</p>
+          <audio controls style="width: 100%;" src="static/audio/sample1/pannet/output_25_vocal.wav"></audio>
+        </div>
+<div class="mb-4">
+  <p><strong>Vocal Spectrogram Comparison</strong></p>
+  <figure>
+    <img src="static/images/vocal_25.png" alt="Vocal Spectrogram" style="width: 100%;">
+    <figcaption class="has-text-centered">Spectrogram comparison for vocal sources</figcaption>
+  </figure>
+<!-- Similarity Metrics -->
+  <div class="content" style="margin-top: 10px;">
+    <ul>
+      <li><strong>X-MBSRNN:</strong> Cosine Similarity = 0.9965, Spectral Convergence = 0.0862</li>
+      <li><strong>SpaIn-X-MBSRNN:</strong> Cosine Similarity = 0.9982, Spectral Convergence = 0.0609</li>
+      <li><strong>PanNet:</strong> Cosine Similarity = 0.9978, Spectral Convergence = 0.0700</li>
+    </ul>
+  </div>
+</div>
+      </div>
+
+<!-- Bass -->
+      <div class="box">
+        <h4 class="title is-5">Bass</h4>
+        <!-- Model: Label -->
+        <div class="mb-4">
+          <p><strong>Label</strong></p>
+          <audio controls style="width: 100%;" src="static/audio/sample1/label/label_25_bass.wav"></audio>
+        </div>
+        <!-- Model: X-MBSRNN -->
+        <div class="mb-4">
+          <p><strong>X-MBSRNN</strong></p>
           <p><strong>uSDR:</strong> 19.76, <strong>cSDR:</strong> 20.45</p>
           <audio controls style="width: 100%;" src="static/audio/sample1/xmbsrnn/output_25_bass.wav"></audio>
         </div>
 
-        <!-- Drum -->
+        <!-- Model:SapIn-X-MBSRNN -->
         <div class="mb-4">
-          <p><strong>Drum</strong></p>
+          <p><strong>SapIn-X-MBSRNN</strong></p>
+          <p><strong>uSDR:</strong> 20.29, <strong>cSDR:</strong> 21.28</p>
+          <audio controls style="width: 100%;" src="static/audio/sample1/spain_xmbsrnn/output_25_bass.wav"></audio>
+        </div>
+
+        <!-- Model: PanNet -->
+        <div class="mb-4">
+          <p><strong>PanNet</strong></p>
+          <p><strong>uSDR:</strong> 19.69, <strong>cSDR:</strong>20.43</p>
+          <audio controls style="width: 100%;" src="static/audio/sample1/pannet/output_25_bass.wav"></audio>
+        </div>
+<div class="mb-4">
+  <p><strong>Bass Spectrogram Comparison</strong></p>
+  <figure>
+    <img src="static/images/bass_25.png" alt="Bass Spectrogram" style="width: 100%;">
+    <figcaption class="has-text-centered">Spectrogram comparison for bass sources</figcaption>
+  </figure>
+<!-- Similarity Metrics -->
+  <div class="content" style="margin-top: 10px;">
+    <ul>
+      <li><strong>X-MBSRNN:</strong> Cosine Similarity = 0.9974, Spectral Convergence = 0.0733</li>
+      <li><strong>SpaIn-X-MBSRNN:</strong> Cosine Similarity = 0.9979, Spectral Convergence = 0.0652</li>
+      <li><strong>PanNet:</strong> Cosine Similarity = 0.9975, Spectral Convergence = 0.0719</li>
+    </ul>
+  </div>
+</div>
+      </div>
+
+
+
+<!-- Drum -->
+      <div class="box">
+        <h4 class="title is-5">Drum</h4>
+        <!-- Model: Label -->
+        <div class="mb-4">
+          <p><strong>Label</strong></p>
+          <audio controls style="width: 100%;" src="static/audio/sample1/label/label_25_drum.wav"></audio>
+        </div>
+        <!-- Model: X-MBSRNN -->
+        <div class="mb-4">
+          <p><strong>X-MBSRNN</strong></p>
           <p><strong>uSDR:</strong> 10.63, <strong>cSDR:</strong> 9.87</p>
           <audio controls style="width: 100%;" src="static/audio/sample1/xmbsrnn/output_25_drum.wav"></audio>
         </div>
 
-        <!-- Other -->
+        <!-- Model:SapIn-X-MBSRNN -->
         <div class="mb-4">
-          <p><strong>Other</strong></p>
-          <p><strong>uSDR:</strong> 14.62, <strong>cSDR:</strong> 14.94</p>
-          <audio controls style="width: 100%;" src="static/audio/sample1/xmbsrnn/output_25_other.wav"></audio>
-        </div>
-
-        <!-- Avg -->
-        <p><strong>Average uSDR:</strong> 17.98, <strong>Average cSDR:</strong> 18.39</p>
-      </div>
-
-<!-- Model: SpaIn-X-MBSRNN -->
-      <div class="box">
-        <h4 class="title is-5">SpaIn-X-MBSRNN</h4>
-
-        <!-- Vocal -->
-        <div class="mb-4">
-          <p><strong>Vocal</strong></p>
-          <p><strong>uSDR:</strong> 23.42, <strong>cSDR:</strong> 20.67</p>
-          <audio controls style="width: 100%;" src="static/audio/sample1/spain_xmbsrnn/output_25_vocal.wav"></audio>
-        </div>
-
-        <!-- Bass -->
-        <div class="mb-4">
-          <p><strong>Bass</strong></p>
-          <p><strong>uSDR:</strong> 21.58, <strong>cSDR:</strong> 22.70</p>
-          <audio controls style="width: 100%;" src="static/audio/sample1/spain_xmbsrnn/output_25_bass.wav"></audio>
-        </div>
-
-        <!-- Drum -->
-        <div class="mb-4">
-          <p><strong>Drum</strong></p>
-          <p><strong>uSDR:</strong> 11.20, <strong>cSDR:</strong> 10.25</p>
+          <p><strong>SapIn-X-MBSRNN</strong></p>
+          <p><strong>uSDR:</strong> 10.57, <strong>cSDR:</strong> 9.69</p>
           <audio controls style="width: 100%;" src="static/audio/sample1/spain_xmbsrnn/output_25_drum.wav"></audio>
         </div>
 
-        <!-- Other -->
+        <!-- Model: PanNet -->
         <div class="mb-4">
-          <p><strong>Other</strong></p>
-          <p><strong>uSDR:</strong> 22.12, <strong>cSDR:</strong> 22.54</p>
-          <audio controls style="width: 100%;" src="static/audio/sample1/spain_xmbsrnn/output_25_other.wav"></audio>
-        </div>
-
-        <!-- Avg -->
-        <p><strong>Average uSDR:</strong> 12.83, <strong>Average cSDR:</strong> 12.92</p>
-      </div>
-
-
-<!-- Model: PanNet -->
-      <div class="box">
-        <h4 class="title is-5">PanNet</h4>
-
-        <!-- Vocal -->
-        <div class="mb-4">
-          <p><strong>Vocal</strong></p>
-          <p><strong>uSDR:</strong> 20.84, <strong>cSDR:</strong> 17.99</p>
-          <audio controls style="width: 100%;" src="static/audio/sample1/pannet/output_25_vocal.wav"></audio>
-        </div>
-
-        <!-- Bass -->
-        <div class="mb-4">
-          <p><strong>Bass</strong></p>
-          <p><strong>uSDR:</strong> 19.69, <strong>cSDR:</strong> 20.44</p>
-          <audio controls style="width: 100%;" src="static/audio/sample1/pannet/output_25_bass.wav"></audio>
-        </div>
-
-        <!-- Drum -->
-        <div class="mb-4">
-          <p><strong>Drum</strong></p>
+          <p><strong>PanNet</strong></p>
           <p><strong>uSDR:</strong> 10.36, <strong>cSDR:</strong> 9.66</p>
           <audio controls style="width: 100%;" src="static/audio/sample1/pannet/output_25_drum.wav"></audio>
         </div>
-
-        <!-- Other -->
+<div class="mb-4">
+  <p><strong>Drum Spectrogram Comparison</strong></p>
+  <figure>
+    <img src="static/images/drum_25.png" alt="Drum Spectrogram" style="width: 100%;">
+    <figcaption class="has-text-centered">Spectrogram comparison for drum sources</figcaption>
+  </figure>
+<!-- Similarity Metrics -->
+  <div class="content" style="margin-top: 10px;">
+    <ul>
+      <li><strong>X-MBSRNN:</strong> Cosine Similarity = 0.9752, Spectral Convergence = 0.2274
+</li>
+      <li><strong>SpaIn-X-MBSRNN:</strong> Cosine Similarity = 0.9714, Spectral Convergence = 0.2478
+</li>
+      <li><strong>PanNet:</strong>Cosine Similarity = 0.9693, Spectral Convergence = 0.2466</li>
+    </ul>
+  </div>
+</div>   
+   </div>
+<!-- Other -->
+      <div class="box">
+        <h4 class="title is-5">Other</h4>
+        <!-- Model: Label -->
         <div class="mb-4">
-          <p><strong>Other</strong></p>
-          <p><strong>uSDR:</strong> 19.73, <strong>cSDR:</strong> 20.14</p>
-          <audio controls style="width: 100%;" src="static/audio/sample1/pannet/output_25_other.wav"></audio>
+          <p><strong>Label</strong></p>
+          <audio controls style="width: 100%;" src="static/audio/sample1/label/label_25_other.wav"></audio>
+        </div>
+        <!-- Model: X-MBSRNN -->
+        <div class="mb-4">
+          <p><strong>X-MBSRNN</strong></p>
+          <p><strong>uSDR:</strong> 17.97, <strong>cSDR:</strong> 18.39</p>
+          <audio controls style="width: 100%;" src="static/audio/sample1/xmbsrnn/output_25_other.wav"></audio>
         </div>
 
-        <!-- Avg -->
-        <p><strong>Average uSDR:</strong> 12.83, <strong>Average cSDR:</strong> 12.92</p>
-      </div>
+        <!-- Model:SapIn-X-MBSRNN -->
+        <div class="mb-4">
+          <p><strong>SapIn-X-MBSRNN</strong></p>
+          <p><strong>uSDR:</strong> 20.33, <strong>cSDR:</strong> 20.81</p>
+          <audio controls style="width: 100%;" src="static/audio/sample1/xmbsrnn/output_25_other.wav"></audio>
+        </div>
 
+        <!-- Model: PanNet -->
+        <div class="mb-4">
+          <p><strong>PanNet</strong></p>
+          <p><strong>uSDR:</strong> 19.73, <strong>cSDR:</strong> 20.13</p>
+          <audio controls style="width: 100%;" src="static/audio/sample1/xmbsrnn/output_25_other.wav"></audio>
+        </div>
+<div class="mb-4">
+  <p><strong>Other Spectrogram Comparison</strong></p>
+  <figure>
+    <img src="static/images/other_25.png" alt="Other Spectrogram" style="width: 100%;">
+    <figcaption class="has-text-centered">Spectrogram comparison for other sources</figcaption>
+  </figure>
+<!-- Similarity Metrics -->
+  <div class="content" style="margin-top: 10px;">
+    <ul>
+      <li><strong>X-MBSRNN:</strong> Cosine Similarity = 0.9929, Spectral Convergence = 0.1201
+</li>
+      <li><strong>SpaIn-X-MBSRNN:</strong> Cosine Similarity = 0.9975, Spectral Convergence = 0.0710</li>
+      <li><strong>PanNet:</strong>Cosine Similarity = 0.9971, Spectral Convergence = 0.0772
+</li>
+    </ul>
   </div>
-    <!-- Sample 2 -->
+</div>  
+      </div>
+  </div>
+        <!-- Sample 2 -->
     <div class="content">
-      <h3 class="title is-4 has-text-centered">Sample 2: Mu - Too Bright</h3>
-<!-- Mixture -->
+      <h3 class="title is-4 has-text-centered">Sample 2:Arise - Run Run Run</h3>
+        <!-- Mixture -->
         <div class="mb-4">
           <p><strong>Mixture</strong></p>
-          <p><strong>uSDR:</strong> 12.41, <strong>cSDR:</strong> 12.05</p>
-          <audio controls style="width: 100%;" src="static/audio/sample2/xmbsrnn/mix_19.wav"></audio>
+          <p><strong>uSDR:</strong> -9.00, <strong>cSDR:</strong> -9.04</p>
+          <audio controls style="width: 100%;" src="static/audio/sample2/mix_4.wav"></audio>
         </div>
-
-      <!-- Model: X-MBSRNN -->
+      <!-- Vocal -->
       <div class="box">
-        <h4 class="title is-5">X-MBSRNN</h4>
-
-        <!-- Vocal -->
+        <h4 class="title is-5">Vocal</h4>
+        <!-- Model: Label -->
         <div class="mb-4">
-          <p><strong>Vocal</strong></p>
-          <p><strong>uSDR:</strong> 13.93, <strong>cSDR:</strong> 13.64</p>
-          <audio controls style="width: 100%;" src="static/audio/sample2/xmbsrnn/output_19_vocal.wav"></audio>
+          <p><strong>Label</strong></p>
+          <audio controls style="width: 100%;" src="static/audio/sample2/label/label_4_vocal.wav"></audio>
+        </div>
+        <!-- Model: X-MBSRNN -->
+        <div class="mb-4">
+          <p><strong>X-MBSRNN</strong></p>
+          <p><strong>uSDR:</strong> 13.54, <strong>cSDR:</strong>12.06</p>
+          <audio controls style="width: 100%;" src="static/audio/sample2/xmbsrnn/output_4_vocal.wav"></audio>
         </div>
 
-        <!-- Bass -->
+        <!-- Model:SapIn-X-MBSRNN -->
         <div class="mb-4">
-          <p><strong>Bass</strong></p>
-          <p><strong>uSDR:</strong> 14.51, <strong>cSDR:</strong> 14.50</p>
-          <audio controls style="width: 100%;" src="static/audio/sample2/xmbsrnn/output_19_bass.wav"></audio>
+          <p><strong>SapIn-X-MBSRNN</strong></p>
+          <p><strong>uSDR:</strong> 16.12, <strong>cSDR:</strong>14.52</p>
+          <audio controls style="width: 100%;" src="static/audio/sample2/spain_xmbsrnn/output_4_vocal.wav"></audio>
         </div>
 
-        <!-- Drum -->
+        <!-- Model: PanNet -->
         <div class="mb-4">
-          <p><strong>Drum</strong></p>
-          <p><strong>uSDR:</strong> 17.07, <strong>cSDR:</strong> 18.41</p>
-          <audio controls style="width: 100%;" src="static/audio/sample2/xmbsrnn/output_19_drum.wav"></audio>
+          <p><strong>PanNet</strong></p>
+          <p><strong>uSDR:</strong>14.82, <strong>cSDR:</strong> 12.38</p>
+          <audio controls style="width: 100%;" src="static/audio/sample2/pannet/output_4_vocal.wav"></audio>
         </div>
+<div class="mb-4">
+  <p><strong>Vocal Spectrogram Comparison</strong></p>
+  <figure>
+    <img src="static/images/vocal_4.png" alt="Vocal Spectrogram" style="width: 100%;">
+    <figcaption class="has-text-centered">Spectrogram comparison for vocal sources</figcaption>
+  </figure>
+<!-- Similarity Metrics -->
+  <div class="content" style="margin-top: 10px;">
+    <ul>
+      <li><strong>X-MBSRNN:</strong> Cosine Similarity = 0.9878, Spectral Convergence = 0.1580
+</li>
+      <li><strong>SpaIn-X-MBSRNN:</strong> Cosine Similarity = 0.9927, Spectral Convergence = 0.1220
+</li>
+      <li><strong>PanNet:</strong> Cosine Similarity = 0.9911, Spectral Convergence = 0.1369
 
-        <!-- Other -->
-        <div class="mb-4">
-          <p><strong>Other</strong></p>
-          <p><strong>uSDR:</strong> -4.38, <strong>cSDR:</strong> -4.22</p>
-          <audio controls style="width: 100%;" src="static/audio/sample2/xmbsrnn/output_19_other.wav"></audio>
-        </div>
-
-        <!-- Avg -->
-        <p><strong>Average uSDR:</strong> 12.83, <strong>Average cSDR:</strong> 12.92</p>
+</li>
+    </ul>
+  </div>
+</div> 
       </div>
 
-<!-- Model: SpaIn-X-MBSRNN -->
+<!-- Bass -->
       <div class="box">
-        <h4 class="title is-5">SpaIn-X-MBSRNN</h4>
-
-        <!-- Vocal -->
+        <h4 class="title is-5">Bass</h4>
+        <!-- Model: Label -->
         <div class="mb-4">
-          <p><strong>Vocal</strong></p>
-          <p><strong>uSDR:</strong> 15.57, <strong>cSDR:</strong> 15.77</p>
-          <audio controls style="width: 100%;" src="static/audio/sample2/spain_xmbsrnn/output_19_vocal.wav"></audio>
+          <p><strong>Label</strong></p>
+          <audio controls style="width: 100%;" src="static/audio/sample2/label/label_4_bass.wav"></audio>
+        </div>
+        <!-- Model: X-MBSRNN -->
+        <div class="mb-4">
+          <p><strong>X-MBSRNN</strong></p>
+          <p><strong>uSDR:</strong> 14.31, <strong>cSDR:</strong> 15.24</p>
+          <audio controls style="width: 100%;" src="static/audio/sample2/xmbsrnn/output_4_bass.wav"></audio>
         </div>
 
-        <!-- Bass -->
+        <!-- Model:SapIn-X-MBSRNN -->
         <div class="mb-4">
-          <p><strong>Bass</strong></p>
-          <p><strong>uSDR:</strong> 16.57, <strong>cSDR:</strong> 16.44</p>
-          <audio controls style="width: 100%;" src="static/audio/sample2/spain_xmbsrnn/output_19_bass.wav"></audio>
+          <p><strong>SapIn-X-MBSRNN</strong></p>
+          <p><strong>uSDR:</strong>16.49, <strong>cSDR:</strong> 17.80</p>
+          <audio controls style="width: 100%;" src="static/audio/sample2/spain_xmbsrnn/output_4_bass.wav"></audio>
         </div>
 
-        <!-- Drum -->
+        <!-- Model: PanNet -->
         <div class="mb-4">
-          <p><strong>Drum</strong></p>
-          <p><strong>uSDR:</strong> 18.69, <strong>cSDR:</strong> 20.23</p>
-          <audio controls style="width: 100%;" src="static/audio/sample2/spain_xmbsrnn/output_19_drum.wav"></audio>
+          <p><strong>PanNet</strong></p>
+          <p><strong>uSDR:</strong> 15.76, <strong>cSDR:</strong> 17.08</p>
+          <audio controls style="width: 100%;" src="static/audio/sample2/pannet/output_4_bass.wav"></audio>
         </div>
+<div class="mb-4">
+  <p><strong>Bass Spectrogram Comparison</strong></p>
+  <figure>
+    <img src="static/images/bass_4.png" alt="Bass Spectrogram" style="width: 100%;">
+    <figcaption class="has-text-centered">Spectrogram comparison for bass sources</figcaption>
+  </figure>
+<!-- Similarity Metrics -->
+  <div class="content" style="margin-top: 10px;">
+    <ul>
+      <li><strong>X-MBSRNN:</strong> Cosine Similarity = 0.9878, Spectral Convergence = 0.1567
 
-        <!-- Other -->
-        <div class="mb-4">
-          <p><strong>Other</strong></p>
-          <p><strong>uSDR:</strong> -1.45, <strong>cSDR:</strong> -1.67</p>
-          <audio controls style="width: 100%;" src="static/audio/sample2/spain_xmbsrnn/output_19_other.wav"></audio>
-        </div>
+</li>
+      <li><strong>SpaIn-X-MBSRNN:</strong> Cosine Similarity = 0.9941, Spectral Convergence = 0.1086</li>
+      <li><strong>PanNet:</strong>Cosine Similarity = 0.9924, Spectral Convergence = 0.1270
 
-        <!-- Avg -->
-        <p><strong>Average uSDR:</strong> 12.83, <strong>Average cSDR:</strong> 12.92</p>
+</li>
+    </ul>
+  </div>
+</div> 
       </div>
 
-<!-- Model: PanNet -->
+
+
+<!-- Drum -->
       <div class="box">
-        <h4 class="title is-5">PanNet</h4>
-
-        <!-- Vocal -->
+        <h4 class="title is-5">Drum</h4>
+        <!-- Model: Label -->
         <div class="mb-4">
-          <p><strong>Vocal</strong></p>
-          <p><strong>uSDR:</strong> 14.25, <strong>cSDR:</strong> 14.20</p>
-          <audio controls style="width: 100%;" src="static/audio/sample2/pannet/output_19_vocal.wav"></audio>
+          <p><strong>Label</strong></p>
+          <audio controls style="width: 100%;" src="static/audio/sample2/label/label_4_drum.wav"></audio>
+        </div>
+        <!-- Model: X-MBSRNN -->
+        <div class="mb-4">
+          <p><strong>X-MBSRNN</strong></p>
+          <p><strong>uSDR:</strong> 11.43, <strong>cSDR:</strong> 12.14</p>
+          <audio controls style="width: 100%;" src="static/audio/sample2/xmbsrnn/output_4_drum.wav"></audio>
         </div>
 
-        <!-- Bass -->
+        <!-- Model:SapIn-X-MBSRNN -->
         <div class="mb-4">
-          <p><strong>Bass</strong></p>
-          <p><strong>uSDR:</strong> 13.96, <strong>cSDR:</strong> 13.62</p>
-          <audio controls style="width: 100%;" src="static/audio/sample2/pannet/output_19_bass.wav"></audio>
+          <p><strong>SapIn-X-MBSRNN</strong></p>
+          <p><strong>uSDR:</strong> 13.09, <strong>cSDR:</strong> 14.07</p>
+          <audio controls style="width: 100%;" src="static/audio/sample2/spain_xmbsrnn/output_4_drum.wav"></audio>
         </div>
 
-        <!-- Drum -->
+        <!-- Model: PanNet -->
         <div class="mb-4">
-          <p><strong>Drum</strong></p>
-          <p><strong>uSDR:</strong> 16.87, <strong>cSDR:</strong> 17.98</p>
-          <audio controls style="width: 100%;" src="static/audio/sample2/pannet/output_19_drum.wav"></audio>
+          <p><strong>PanNet</strong></p>
+          <p><strong>uSDR:</strong> 12.39, <strong>cSDR:</strong>13.40</p>
+          <audio controls style="width: 100%;" src="static/audio/sample2/pannet/output_4_drum.wav"></audio>
+        </div>
+<div class="mb-4">
+  <p><strong>Drum Spectrogram Comparison</strong></p>
+  <figure>
+    <img src="static/images/drum_4.png" alt="Drum Spectrogram" style="width: 100%;">
+    <figcaption class="has-text-centered">Spectrogram comparison for drum sources</figcaption>
+  </figure>
+<!-- Similarity Metrics -->
+  <div class="content" style="margin-top: 10px;">
+    <ul>
+      <li><strong>X-MBSRNN:</strong> Cosine Similarity = 0.9814, Spectral Convergence = 0.1926
+
+</li>
+      <li><strong>SpaIn-X-MBSRNN:</strong> Cosine Similarity = 0.9857, Spectral Convergence = 0.1691</li>
+      <li><strong>PanNet:</strong>Cosine Similarity = 0.9830, Spectral Convergence = 0.1841
+
+</li>
+    </ul>
+  </div>
+</div>       </div>
+<!-- Other -->
+      <div class="box">
+        <h4 class="title is-5">Other</h4>
+        <!-- Model: Label -->
+        <div class="mb-4">
+          <p><strong>Label</strong></p>
+          <audio controls style="width: 100%;" src="static/audio/sample2/label/label_4_other.wav"></audio>
+        </div>
+        <!-- Model: X-MBSRNN -->
+        <div class="mb-4">
+          <p><strong>X-MBSRNN</strong></p>
+          <p><strong>uSDR:</strong> 10.26, <strong>cSDR:</strong>11.35</p>
+          <audio controls style="width: 100%;" src="static/audio/sample2/xmbsrnn/output_4_other.wav"></audio>
         </div>
 
-        <!-- Other -->
+        <!-- Model:SapIn-X-MBSRNN -->
         <div class="mb-4">
-          <p><strong>Other</strong></p>
-          <p><strong>uSDR:</strong> -2.93, <strong>cSDR:</strong>-3.32</p>
-          <audio controls style="width: 100%;" src="static/audio/sample2/pannet/output_19_other.wav"></audio>
+          <p><strong>SapIn-X-MBSRNN</strong></p>
+          <p><strong>uSDR:</strong>14.30, <strong>cSDR:</strong> 14.37</p>
+          <audio controls style="width: 100%;" src="static/audio/sample2/xmbsrnn/output_4_other.wav"></audio>
         </div>
 
-        <!-- Avg -->
-        <p><strong>Average uSDR:</strong> 12.83, <strong>Average cSDR:</strong> 12.92</p>
-      </div>
+        <!-- Model: PanNet -->
+        <div class="mb-4">
+          <p><strong>PanNet</strong></p>
+          <p><strong>uSDR:</strong> 9.03, <strong>cSDR:</strong> 9.52</p>
+          <audio controls style="width: 100%;" src="static/audio/sample2/xmbsrnn/output_4_other.wav"></audio>
+        </div>
+<div class="mb-4">
+  <p><strong>Other Spectrogram Comparison</strong></p>
+  <figure>
+    <img src="static/images/other_4.png" alt="Other Spectrogram" style="width: 100%;">
+    <figcaption class="has-text-centered">Spectrogram comparison for other sources</figcaption>
+  </figure>
+<!-- Similarity Metrics -->
+  <div class="content" style="margin-top: 10px;">
+    <ul>
+      <li><strong>X-MBSRNN:</strong> Cosine Similarity = 0.9923, Spectral Convergence = 0.2993
 
+</li>
+      <li><strong>SpaIn-X-MBSRNN:</strong> Cosine Similarity = 0.9892, Spectral Convergence = 0.1520</li>
+      <li><strong>PanNet:</strong> Cosine Similarity = 0.9870, Spectral Convergence = 0.3295
+</li>
+    </ul>
+  </div>
+</div>       </div>
   </div>
 
   </div>

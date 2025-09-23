@@ -1,0 +1,54 @@
+smaple25:
+vocal:
+X-MBSRNN: Cosine Similarity = 0.9965, Spectral Convergence = 0.0862
+SpaIn-X-MBSRNN: Cosine Similarity = 0.9982, Spectral Convergence = 0.0609
+PanNet: Cosine Similarity = 0.9978, Spectral Convergence = 0.0700
+bass:
+X-MBSRNN: Cosine Similarity = 0.9974, Spectral Convergence = 0.0733
+SpaIn-X-MBSRNN: Cosine Similarity = 0.9979, Spectral Convergence = 0.0652
+PanNet: Cosine Similarity = 0.9975, Spectral Convergence = 0.0719
+drum:
+X-MBSRNN: Cosine Similarity = 0.9752, Spectral Convergence = 0.2274
+SpaIn-X-MBSRNN: Cosine Similarity = 0.9714, Spectral Convergence = 0.2478
+PanNet: Cosine Similarity = 0.9693, Spectral Convergence = 0.2466
+other:
+X-MBSRNN: Cosine Similarity = 0.9929, Spectral Convergence = 0.1201
+SpaIn-X-MBSRNN: Cosine Similarity = 0.9975, Spectral Convergence = 0.0710
+PanNet: Cosine Similarity = 0.9971, Spectral Convergence = 0.0772
+
+sample22:
+vocal:
+X-MBSRNN: Cosine Similarity = 0.9988, Spectral Convergence = 0.0510
+SpaIn-X-MBSRNN: Cosine Similarity = 0.9986, Spectral Convergence = 0.0536
+PanNet: Cosine Similarity = 0.9991, Spectral Convergence = 0.0429
+bass:
+X-MBSRNN: Cosine Similarity = 0.9952, Spectral Convergence = 0.0980
+SpaIn-X-MBSRNN: Cosine Similarity = 0.9231, Spectral Convergence = 0.5032
+PanNet: Cosine Similarity = 0.9946, Spectral Convergence = 0.1047
+drum:
+X-MBSRNN: Cosine Similarity = 0.9743, Spectral Convergence = 0.2254
+SpaIn-X-MBSRNN: Cosine Similarity = 0.6866, Spectral Convergence = 0.7271
+PanNet: Cosine Similarity = 0.9768, Spectral Convergence = 0.2146
+other:
+X-MBSRNN: Cosine Similarity = 0.9883, Spectral Convergence = 0.1590
+SpaIn-X-MBSRNN: Cosine Similarity = 0.9086, Spectral Convergence = 0.4656
+PanNet: Cosine Similarity = 0.9874, Spectral Convergence = 0.1765
+
+
+sample4:
+vocal:
+X-MBSRNN: Cosine Similarity = 0.9878, Spectral Convergence = 0.1580
+SpaIn-X-MBSRNN: Cosine Similarity = 0.9927, Spectral Convergence = 0.1220
+PanNet: Cosine Similarity = 0.9911, Spectral Convergence = 0.1369
+bass:
+X-MBSRNN: Cosine Similarity = 0.9878, Spectral Convergence = 0.1567
+SpaIn-X-MBSRNN: Cosine Similarity = 0.9941, Spectral Convergence = 0.1086
+PanNet: Cosine Similarity = 0.9924, Spectral Convergence = 0.1270
+drum:
+X-MBSRNN: Cosine Similarity = 0.9814, Spectral Convergence = 0.1926
+SpaIn-X-MBSRNN: Cosine Similarity = 0.9857, Spectral Convergence = 0.1691
+PanNet: Cosine Similarity = 0.9830, Spectral Convergence = 0.1841
+other:
+X-MBSRNN: Cosine Similarity = 0.9923, Spectral Convergence = 0.2993
+SpaIn-X-MBSRNN: Cosine Similarity = 0.9892, Spectral Convergence = 0.1520
+PanNet: Cosine Similarity = 0.9870, Spectral Convergence = 0.3295
