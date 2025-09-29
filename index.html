@@ -149,6 +149,30 @@ This webpage demonstrates the separation outcomes obtained using the music sourc
 <section class="section" id="demo">
   <div class="container is-max-desktop">
     <h2 class="title is-3 has-text-centered">Demo</h2>
+<div class="table-container mb-6">
+  <table class="table is-bordered is-striped is-fullwidth is-hoverable">
+    <thead>
+      <tr>
+        <th>Model</th>
+        <th>Uses Panning Angle Prior</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>X-MBSRNN</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>SpaIn-X-MBSRNN</td>
+        <td>Yes (Ground Truth)</td>
+      </tr>
+      <tr>
+        <td>PanNet</td>
+        <td>Yes (Predicted by PAE Module)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 
     <!-- Sample 1 -->
     <div class="content">
@@ -172,6 +196,7 @@ This webpage demonstrates the separation outcomes obtained using the music sourc
         <div class="mb-4">
           <p><strong>X-MBSRNN</strong></p>
           <p><strong>uSDR:</strong> 18.95, <strong>cSDR:</strong> 16.09</p>
+          <p><small><em>Does not use panning angle prior</em></small></p>
           <audio controls style="width: 100%;" src="static/audio/sample1/xmbsrnn/output_25_vocal.wav"></audio>
         </div>
 
@@ -179,6 +204,7 @@ This webpage demonstrates the separation outcomes obtained using the music sourc
         <div class="mb-4">
           <p><strong>SapIn-X-MBSRNN</strong></p>
           <p><strong>uSDR:</strong> 22.05, <strong>cSDR:</strong> 19.39</p>
+          <p><small><em>Uses the ground-truth panning angle as prior</em></small></p>
           <audio controls style="width: 100%;" src="static/audio/sample1/spain_xmbsrnn/output_25_vocal.wav"></audio>
         </div>
 
@@ -186,6 +212,7 @@ This webpage demonstrates the separation outcomes obtained using the music sourc
         <div class="mb-4">
           <p><strong>PanNet</strong></p>
           <p><strong>uSDR:</strong> 20.84, <strong>cSDR:</strong>17.99</p>
+          <p><small><em>Uses the panning angle predicted by the PAE module</em></small></p>
           <audio controls style="width: 100%;" src="static/audio/sample1/pannet/output_25_vocal.wav"></audio>
         </div>
 <div class="mb-4">
@@ -217,6 +244,7 @@ This webpage demonstrates the separation outcomes obtained using the music sourc
         <div class="mb-4">
           <p><strong>X-MBSRNN</strong></p>
           <p><strong>uSDR:</strong> 19.76, <strong>cSDR:</strong> 20.45</p>
+          <p><small><em>Does not use panning angle prior</em></small></p>
           <audio controls style="width: 100%;" src="static/audio/sample1/xmbsrnn/output_25_bass.wav"></audio>
         </div>
 
@@ -224,6 +252,7 @@ This webpage demonstrates the separation outcomes obtained using the music sourc
         <div class="mb-4">
           <p><strong>SapIn-X-MBSRNN</strong></p>
           <p><strong>uSDR:</strong> 20.29, <strong>cSDR:</strong> 21.28</p>
+          <p><small><em>Uses the ground-truth panning angle as prior</em></small></p>
           <audio controls style="width: 100%;" src="static/audio/sample1/spain_xmbsrnn/output_25_bass.wav"></audio>
         </div>
 
@@ -231,6 +260,7 @@ This webpage demonstrates the separation outcomes obtained using the music sourc
         <div class="mb-4">
           <p><strong>PanNet</strong></p>
           <p><strong>uSDR:</strong> 19.69, <strong>cSDR:</strong>20.43</p>
+          <p><small><em>Uses the panning angle predicted by the PAE module</em></small></p>
           <audio controls style="width: 100%;" src="static/audio/sample1/pannet/output_25_bass.wav"></audio>
         </div>
 <div class="mb-4">
@@ -264,6 +294,7 @@ This webpage demonstrates the separation outcomes obtained using the music sourc
         <div class="mb-4">
           <p><strong>X-MBSRNN</strong></p>
           <p><strong>uSDR:</strong> 10.63, <strong>cSDR:</strong> 9.87</p>
+          <p><small><em>Does not use panning angle prior</em></small></p>
           <audio controls style="width: 100%;" src="static/audio/sample1/xmbsrnn/output_25_drum.wav"></audio>
         </div>
 
@@ -271,6 +302,7 @@ This webpage demonstrates the separation outcomes obtained using the music sourc
         <div class="mb-4">
           <p><strong>SapIn-X-MBSRNN</strong></p>
           <p><strong>uSDR:</strong> 10.57, <strong>cSDR:</strong> 9.69</p>
+          <p><small><em>Uses the ground-truth panning angle as prior</em></small></p>
           <audio controls style="width: 100%;" src="static/audio/sample1/spain_xmbsrnn/output_25_drum.wav"></audio>
         </div>
 
@@ -278,6 +310,7 @@ This webpage demonstrates the separation outcomes obtained using the music sourc
         <div class="mb-4">
           <p><strong>PanNet</strong></p>
           <p><strong>uSDR:</strong> 10.36, <strong>cSDR:</strong> 9.66</p>
+          <p><small><em>Uses the panning angle predicted by the PAE module</em></small></p>
           <audio controls style="width: 100%;" src="static/audio/sample1/pannet/output_25_drum.wav"></audio>
         </div>
 <div class="mb-4">
@@ -310,6 +343,7 @@ This webpage demonstrates the separation outcomes obtained using the music sourc
         <div class="mb-4">
           <p><strong>X-MBSRNN</strong></p>
           <p><strong>uSDR:</strong> 17.97, <strong>cSDR:</strong> 18.39</p>
+          <p><small><em>Does not use panning angle prior</em></small></p>
           <audio controls style="width: 100%;" src="static/audio/sample1/xmbsrnn/output_25_other.wav"></audio>
         </div>
 
@@ -317,6 +351,7 @@ This webpage demonstrates the separation outcomes obtained using the music sourc
         <div class="mb-4">
           <p><strong>SapIn-X-MBSRNN</strong></p>
           <p><strong>uSDR:</strong> 20.33, <strong>cSDR:</strong> 20.81</p>
+          <p><small><em>Uses the ground-truth panning angle as prior</em></small></p>
           <audio controls style="width: 100%;" src="static/audio/sample1/xmbsrnn/output_25_other.wav"></audio>
         </div>
 
@@ -324,6 +359,7 @@ This webpage demonstrates the separation outcomes obtained using the music sourc
         <div class="mb-4">
           <p><strong>PanNet</strong></p>
           <p><strong>uSDR:</strong> 19.73, <strong>cSDR:</strong> 20.13</p>
+          <p><small><em>Uses the panning angle predicted by the PAE module</em></small></p>
           <audio controls style="width: 100%;" src="static/audio/sample1/xmbsrnn/output_25_other.wav"></audio>
         </div>
 <div class="mb-4">
@@ -366,6 +402,7 @@ This webpage demonstrates the separation outcomes obtained using the music sourc
         <div class="mb-4">
           <p><strong>X-MBSRNN</strong></p>
           <p><strong>uSDR:</strong> 13.54, <strong>cSDR:</strong>12.06</p>
+          <p><small><em>Does not use panning angle prior</em></small></p>
           <audio controls style="width: 100%;" src="static/audio/sample2/xmbsrnn/output_4_vocal.wav"></audio>
         </div>
 
@@ -373,6 +410,7 @@ This webpage demonstrates the separation outcomes obtained using the music sourc
         <div class="mb-4">
           <p><strong>SapIn-X-MBSRNN</strong></p>
           <p><strong>uSDR:</strong> 16.12, <strong>cSDR:</strong>14.52</p>
+          <p><small><em>Uses the ground-truth panning angle as prior</em></small></p>
           <audio controls style="width: 100%;" src="static/audio/sample2/spain_xmbsrnn/output_4_vocal.wav"></audio>
         </div>
 
@@ -380,6 +418,7 @@ This webpage demonstrates the separation outcomes obtained using the music sourc
         <div class="mb-4">
           <p><strong>PanNet</strong></p>
           <p><strong>uSDR:</strong>14.82, <strong>cSDR:</strong> 12.38</p>
+          <p><small><em>Uses the panning angle predicted by the PAE module</em></small></p>
           <audio controls style="width: 100%;" src="static/audio/sample2/pannet/output_4_vocal.wav"></audio>
         </div>
 <div class="mb-4">
@@ -415,6 +454,7 @@ This webpage demonstrates the separation outcomes obtained using the music sourc
         <div class="mb-4">
           <p><strong>X-MBSRNN</strong></p>
           <p><strong>uSDR:</strong> 14.31, <strong>cSDR:</strong> 15.24</p>
+          <p><small><em>Does not use panning angle prior</em></small></p>
           <audio controls style="width: 100%;" src="static/audio/sample2/xmbsrnn/output_4_bass.wav"></audio>
         </div>
 
@@ -422,6 +462,7 @@ This webpage demonstrates the separation outcomes obtained using the music sourc
         <div class="mb-4">
           <p><strong>SapIn-X-MBSRNN</strong></p>
           <p><strong>uSDR:</strong>16.49, <strong>cSDR:</strong> 17.80</p>
+          <p><small><em>Uses the ground-truth panning angle as prior</em></small></p>
           <audio controls style="width: 100%;" src="static/audio/sample2/spain_xmbsrnn/output_4_bass.wav"></audio>
         </div>
 
@@ -429,6 +470,7 @@ This webpage demonstrates the separation outcomes obtained using the music sourc
         <div class="mb-4">
           <p><strong>PanNet</strong></p>
           <p><strong>uSDR:</strong> 15.76, <strong>cSDR:</strong> 17.08</p>
+          <p><small><em>Uses the panning angle predicted by the PAE module</em></small></p>
           <audio controls style="width: 100%;" src="static/audio/sample2/pannet/output_4_bass.wav"></audio>
         </div>
 <div class="mb-4">
@@ -466,6 +508,7 @@ This webpage demonstrates the separation outcomes obtained using the music sourc
         <div class="mb-4">
           <p><strong>X-MBSRNN</strong></p>
           <p><strong>uSDR:</strong> 11.43, <strong>cSDR:</strong> 12.14</p>
+          <p><small><em>Does not use panning angle prior</em></small></p>
           <audio controls style="width: 100%;" src="static/audio/sample2/xmbsrnn/output_4_drum.wav"></audio>
         </div>
 
@@ -473,6 +516,7 @@ This webpage demonstrates the separation outcomes obtained using the music sourc
         <div class="mb-4">
           <p><strong>SapIn-X-MBSRNN</strong></p>
           <p><strong>uSDR:</strong> 13.09, <strong>cSDR:</strong> 14.07</p>
+          <p><small><em>Uses the ground-truth panning angle as prior</em></small></p>
           <audio controls style="width: 100%;" src="static/audio/sample2/spain_xmbsrnn/output_4_drum.wav"></audio>
         </div>
 
@@ -480,6 +524,7 @@ This webpage demonstrates the separation outcomes obtained using the music sourc
         <div class="mb-4">
           <p><strong>PanNet</strong></p>
           <p><strong>uSDR:</strong> 12.39, <strong>cSDR:</strong>13.40</p>
+          <p><small><em>Uses the panning angle predicted by the PAE module</em></small></p>
           <audio controls style="width: 100%;" src="static/audio/sample2/pannet/output_4_drum.wav"></audio>
         </div>
 <div class="mb-4">
@@ -513,6 +558,7 @@ This webpage demonstrates the separation outcomes obtained using the music sourc
         <div class="mb-4">
           <p><strong>X-MBSRNN</strong></p>
           <p><strong>uSDR:</strong> 10.26, <strong>cSDR:</strong>11.35</p>
+          <p><small><em>Does not use panning angle prior</em></small></p>
           <audio controls style="width: 100%;" src="static/audio/sample2/xmbsrnn/output_4_other.wav"></audio>
         </div>
 
@@ -520,6 +566,7 @@ This webpage demonstrates the separation outcomes obtained using the music sourc
         <div class="mb-4">
           <p><strong>SapIn-X-MBSRNN</strong></p>
           <p><strong>uSDR:</strong>14.30, <strong>cSDR:</strong> 14.37</p>
+          <p><small><em>Uses the ground-truth panning angle as prior</em></small></p>
           <audio controls style="width: 100%;" src="static/audio/sample2/xmbsrnn/output_4_other.wav"></audio>
         </div>
 
@@ -527,6 +574,7 @@ This webpage demonstrates the separation outcomes obtained using the music sourc
         <div class="mb-4">
           <p><strong>PanNet</strong></p>
           <p><strong>uSDR:</strong> 9.03, <strong>cSDR:</strong> 9.52</p>
+          <p><small><em>Uses the panning angle predicted by the PAE module</em></small></p>
           <audio controls style="width: 100%;" src="static/audio/sample2/xmbsrnn/output_4_other.wav"></audio>
         </div>
 <div class="mb-4">
